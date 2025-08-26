@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundamentos y Algoritmia para IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5D5CDE',
+                        'primary-dark': '#4B4BC4'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .code-container {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        .dark .code-container {
+            background: #1f2937;
+            border-color: #374151;
+        }
+        .code-title {
+            background: #e9ecef;
+            padding: 8px 16px;
+            font-weight: 600;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 14px;
+        }
+        .dark .code-title {
+            background: #374151;
+            border-color: #4b5563;
+        }
+        pre {
+            margin: 0;
+            padding: 16px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .math-formula {
+            background: #f0f9ff;
+            border-left: 4px solid #0ea5e9;
+            padding: 12px;
+            margin: 8px 0;
+            font-family: 'Courier New', monospace;
+        }
+        .dark .math-formula {
+            background: #0c4a6e;
+            border-color: #0ea5e9;
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-primary text-white p-4 shadow-lg">
+        <div class="container mx-auto">
+            <h1 class="text-2xl md:text-3xl font-bold text-center">
+                Fundamentos y Algoritmia para Inteligencia Artificial
+            </h1>
+            <p class="text-center mt-2 opacity-90">
+                "El conocimiento es poder, la implementación es sabiduría" 💡
+            </p>
+            <p class="text-center mt-1 text-sm opacity-75">
+                Aprende desde lo básico con ejemplos simples en Python
+            </p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-gray-100 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center space-x-1 md:space-x-4 py-3">
+                <button onclick="showSection('aritmetica')" class="nav-btn px-3 py-2 rounded text-sm md:text-base">
+                    Aritmética Básica
+                </button>
+                <button onclick="showSection('algebra')" class="nav-btn px-3 py-2 rounded text-sm md:text-base">
+                    Álgebra Elemental
+                </button>
+                <button onclick="showSection('vectores')" class="nav-btn px-3 py-2 rounded text-sm md:text-base">
+                    Vectores
+                </button>
+                <button onclick="showSection('matrices')" class="nav-btn px-3 py-2 rounded text-sm md:text-base">
+                    Matrices
+                </button>
+                <button onclick="showSection('examen')" class="nav-btn px-3 py-2 rounded text-sm md:text-base bg-red-500 text-white">
+                    Examen Final
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-6 min-h-screen">
+        
+        <!-- Aritmética Básica -->
+        <section id="aritmetica" class="content-section">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mb-6">
+                <h2 class="text-3xl font-bold text-primary mb-4">1. Aritmética Básica</h2>
+                
+                <!-- Introducción simple -->
+                <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg mb-6">
+                    <h3 class="text-2xl font-semibold mb-4">📚 ¿Qué es la Aritmética Básica?</h3>
+                    <p class="text-gray-700 dark:text-gray-300 mb-4">
+                        La aritmética básica son las operaciones matemáticas fundamentales: suma, resta, multiplicación y división. 
+                        En inteligencia artificial, estas operaciones se usan constantemente para procesar datos y entrenar modelos.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                            <h4 class="font-semibold text-lg mb-2">🎯 ¿Para qué sirve en IA?</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• Calcular errores en predicciones</li>
+                                <li>• Procesar datos de entrada</li>
+                                <li>• Actualizar pesos en redes neuronales</li>
+                                <li>• Normalizar información</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                            <h4 class="font-semibold text-lg mb-2">🔧 Herramientas Python</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• Variables y números</li>
+                                <li>• Operadores (+, -, *, /)</li>
+                                <li>• Funciones básicas (print, input)</li>
+                                <li>• Listas simples</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Propiedades básicas -->
+                <div class="space-y-6">
+                    <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-3">🔢 Propiedades de los Números</h3>
+                        
+                        <div class="grid md:grid-cols-3 gap-4 mb-6">
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold">Conmutativa</h4>
+                                <div class="math-formula">
+                                    a + b = b + a<br>
+                                    a × b = b × a
+                                </div>
+                                <p class="text-sm mt-2">El orden no importa</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold">Asociativa</h4>
+                                <div class="math-formula">
+                                    (a + b) + c = a + (b + c)<br>
+                                    (a × b) × c = a × (b × c)
+                                </div>
+                                <p class="text-sm mt-2">Los paréntesis no cambian el resultado</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold">Distributiva</h4>
+                                <div class="math-formula">
+                                    a × (b + c) = a × b + a × c
+                                </div>
+                                <p class="text-sm mt-2">Puedes distribuir la multiplicación</p>
+                            </div>
+                        </div>
+
+                        <!-- Ejemplos matemáticos simples -->
+                        <h4 class="font-semibold mb-3 text-lg">🧮 Ejemplos Simples</h4>
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded mb-4">
+                            <div class="space-y-3">
+                                <div>
+                                    <p><strong>Ejemplo 1 - Propiedad Conmutativa:</strong></p>
+                                    <p>• 5 + 3 = 8 y también 3 + 5 = 8</p>
+                                    <p>• 4 × 2 = 8 y también 2 × 4 = 8</p>
+                                    <p class="text-sm text-green-600 dark:text-green-400">✓ No importa el orden</p>
+                                </div>
+                                <div>
+                                    <p><strong>Ejemplo 2 - Propiedad Asociativa:</strong></p>
+                                    <p>• (2 + 3) + 4 = 5 + 4 = 9</p>
+                                    <p>• 2 + (3 + 4) = 2 + 7 = 9</p>
+                                    <p class="text-sm text-green-600 dark:text-green-400">✓ Los paréntesis no cambian nada</p>
+                                </div>
+                                <div>
+                                    <p><strong>Ejemplo 3 - Propiedad Distributiva:</strong></p>
+                                    <p>• 3 × (2 + 4) = 3 × 6 = 18</p>
+                                    <p>• 3 × 2 + 3 × 4 = 6 + 12 = 18</p>
+                                    <p class="text-sm text-green-600 dark:text-green-400">✓ Ambas formas dan el mismo resultado</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ejemplos básicos en Python -->
+                        <h4 class="font-semibold mb-3 text-lg">🐍 Ejemplos Básicos en Python</h4>
+                        
+                        <!-- Ejemplo 1: Operaciones básicas -->
+                        <div class="code-container mb-4">
+                            <div class="code-title">📝 Ejemplo 1: Operaciones Básicas</div>
+                            <pre><code class="language-python"># Mi primer programa de aritmética básica
+print("=== OPERACIONES BÁSICAS ===")
+
+# Definir dos números
+a = 5
+b = 3
+
+print(f"Los números son: a = {a} y b = {b}")
+
+# Suma
+suma = a + b
+print(f"Suma: {a} + {b} = {suma}")
+
+# Resta  
+resta = a - b
+print(f"Resta: {a} - {b} = {resta}")
+
+# Multiplicación
+multiplicacion = a * b
+print(f"Multiplicación: {a} × {b} = {multiplicacion}")
+
+# División
+division = a / b
+print(f"División: {a} ÷ {b} = {division}")
+
+print("¡Muy fácil!")
+</code></pre>
+                        </div>
+
+                        <!-- Ejemplo 2: Verificar propiedades -->
+                        <div class="code-container mb-4">
+                            <div class="code-title">🔍 Ejemplo 2: Verificar Propiedades</div>
+                            <pre><code class="language-python"># Verificar las propiedades matemáticas con Python
+print("=== VERIFICANDO PROPIEDADES ===")
+
+# Números para probar
+x = 7
+y = 4
+z = 2
+
+print(f"Números: x = {x}, y = {y}, z = {z}")
+
+# 1. PROPIEDAD CONMUTATIVA
+print("\n1. PROPIEDAD CONMUTATIVA:")
+suma1 = x + y
+suma2 = y + x
+print(f"   {x} + {y} = {suma1}")
+print(f"   {y} + {x} = {suma2}")
+
+if suma1 == suma2:
+    print("   ✓ La suma es conmutativa")
+else:
+    print("   ✗ Algo está mal")
+
+producto1 = x * y  
+producto2 = y * x
+print(f"   {x} × {y} = {producto1}")
+print(f"   {y} × {x} = {producto2}")
+
+if producto1 == producto2:
+    print("   ✓ La multiplicación es conmutativa")
+
+# 2. PROPIEDAD ASOCIATIVA
+print("\n2. PROPIEDAD ASOCIATIVA:")
+resultado1 = (x + y) + z
+resultado2 = x + (y + z)
+print(f"   ({x} + {y}) + {z} = {resultado1}")
+print(f"   {x} + ({y} + {z}) = {resultado2}")
+
+if resultado1 == resultado2:
+    print("   ✓ La suma es asociativa")
+
+# 3. PROPIEDAD DISTRIBUTIVA
+print("\n3. PROPIEDAD DISTRIBUTIVA:")
+forma1 = x * (y + z)
+forma2 = x * y + x * z
+print(f"   {x} × ({y} + {z}) = {forma1}")
+print(f"   {x} × {y} + {x} × {z} = {forma2}")
+
+if forma1 == forma2:
+    print("   ✓ La multiplicación es distributiva")
+
+print("\n¡Todas las propiedades funcionan!")
+</code></pre>
+                        </div>
+
+                        <!-- Ejemplo 3: Caso práctico simple -->
+                        <div class="code-container mb-4">
+                            <div class="code-title">🎯 Ejemplo 3: Calculadora de Promedio (Caso IA)</div>
+                            <pre><code class="language-python"># Calculadora de promedio - ejemplo simple de IA
+print("=== CALCULADORA DE PROMEDIO ===")
+print("(Como funciona en algoritmos de IA)")
+
+# Imagina que tienes notas de un estudiante
+nota1 = 85
+nota2 = 92  
+nota3 = 78
+nota4 = 88
+
+print(f"Notas del estudiante:")
+print(f"Examen 1: {nota1}")
+print(f"Examen 2: {nota2}")
+print(f"Examen 3: {nota3}")
+print(f"Examen 4: {nota4}")
+
+# Calcular el promedio (suma total dividido entre cantidad)
+suma_total = nota1 + nota2 + nota3 + nota4
+cantidad_notas = 4
+promedio = suma_total / cantidad_notas
+
+print(f"\nCálculos:")
+print(f"Suma total: {suma_total}")
+print(f"Cantidad de notas: {cantidad_notas}")
+print(f"Promedio: {suma_total} ÷ {cantidad_notas} = {promedio}")
+
+# Determinar si aprobó (ejemplo de decisión en IA)
+nota_minima = 80
+
+if promedio >= nota_minima:
+    print(f"✓ ¡El estudiante APROBÓ! (promedio: {promedio})")
+else:
+    print(f"✗ El estudiante no aprobó (promedio: {promedio})")
+
+print("\nEsto es similar a como una IA calcula promedios para tomar decisiones")
+</code></pre>
+                        </div>
+
+                        <!-- Ejemplo 4: Lista de números -->
+                        <div class="code-container mb-4">
+                            <div class="code-title">📊 Ejemplo 4: Trabajar con Listas de Números</div>
+                            <pre><code class="language-python"># Trabajar con listas de números - básico para IA
+print("=== TRABAJANDO CON LISTAS ===")
+
+# Lista de números (como datos en IA)
+numeros = [10, 20, 30, 40, 50]
+print(f"Lista de números: {numeros}")
+
+# Sumar todos los números
+suma = 0  # Empezamos con 0
+for numero in numeros:
+    suma = suma + numero  # Sumamos cada número
+    print(f"Sumando {numero}, total hasta ahora: {suma}")
+
+print(f"\nSuma total: {suma}")
+
+# Calcular promedio
+cantidad = len(numeros)  # Cuántos números hay
+promedio = suma / cantidad
+print(f"Cantidad de números: {cantidad}")
+print(f"Promedio: {suma} ÷ {cantidad} = {promedio}")
+
+# Encontrar el número más grande
+maximo = numeros[0]  # Empezamos con el primero
+for numero in numeros:
+    if numero > maximo:
+        maximo = numero
+
+print(f"Número más grande: {maximo}")
+
+# Encontrar el número más pequeño
+minimo = numeros[0]  # Empezamos con el primero
+for numero in numeros:
+    if numero < minimo:
+        minimo = numero
+
+print(f"Número más pequeño: {minimo}")
+
+print("\nEsto es básico para procesar datos en IA")
+</code></pre>
+                        </div>
+
+                        <!-- Ejemplo 5: Simulación simple de neurona -->
+                        <div class="code-container mb-4">
+                            <div class="code-title">🧠 Ejemplo 5: Mi Primera "Neurona" Artificial</div>
+                            <pre><code class="language-python"># Simulación muy simple de una neurona artificial
+print("=== MI PRIMERA NEURONA ARTIFICIAL ===")
+
+# Una neurona recibe información y da una respuesta
+print("Una neurona artificial es como una calculadora especial")
+
+# Datos de entrada (como los sentidos)
+entrada1 = 0.5  # Puede ser temperatura
+entrada2 = 0.8  # Puede ser humedad
+entrada3 = 0.3  # Puede ser luz
+
+print(f"Entradas a la neurona:")
+print(f"Entrada 1 (temperatura): {entrada1}")
+print(f"Entrada 2 (humedad): {entrada2}")
+print(f"Entrada 3 (luz): {entrada3}")
+
+# Pesos (importancia de cada entrada)
+peso1 = 0.4  # Qué tan importante es la temperatura
+peso2 = 0.6  # Qué tan importante es la humedad  
+peso3 = 0.2  # Qué tan importante es la luz
+
+print(f"\nPesos (importancia):")
+print(f"Peso 1: {peso1}")
+print(f"Peso 2: {peso2}")
+print(f"Peso 3: {peso3}")
+
+# La neurona hace una multiplicación y suma (producto escalar)
+resultado = entrada1 * peso1 + entrada2 * peso2 + entrada3 * peso3
+
+print(f"\nCálculo de la neurona:")
+print(f"{entrada1} × {peso1} + {entrada2} × {peso2} + {entrada3} × {peso3}")
+print(f"= {entrada1 * peso1} + {entrada2 * peso2} + {entrada3 * peso3}")
+print(f"= {resultado}")
+
+# Decisión simple
+if resultado > 0.5:
+    decision = "SÍ"
+else:
+    decision = "NO"
+
+print(f"\nDecisión de la neurona: {decision}")
+print(f"(Si el resultado > 0.5, dice SÍ, sino dice NO)")
+
+print("\n¡Felicidades! Acabas de simular una neurona artificial básica")
+</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Álgebra Elemental -->
+        <section id="algebra" class="content-section hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mb-6">
+                <h2 class="text-3xl font-bold text-primary mb-4">2. Álgebra Elemental</h2>
+                
+                <!-- Introducción simple -->
+                <div class="bg-purple-50 dark:bg-purple-900/20 p-4 rounded-lg mb-6">
+                    <h3 class="text-2xl font-semibold mb-4">📚 ¿Qué es el Álgebra?</h3>
+                    <p class="text-gray-700 dark:text-gray-300 mb-4">
+                        El álgebra usa letras (como x, y, z) para representar números desconocidos. 
+                        Es como resolver misterios matemáticos. En IA, usamos álgebra para encontrar 
+                        los mejores valores que hagan que nuestros modelos funcionen bien.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                            <h4 class="font-semibold text-lg mb-2">🎯 ¿Para qué sirve en IA?</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• Encontrar la mejor línea para datos</li>
+                                <li>• Ajustar modelos de predicción</li>
+                                <li>• Resolver problemas de optimización</li>
+                                <li>• Calcular errores mínimos</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                            <h4 class="font-semibold text-lg mb-2">🔧 En Python usamos</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• Variables (x, y, z)</li>
+                                <li>• Funciones matemáticas</li>
+                                <li>• Bucles para buscar soluciones</li>
+                                <li>• Gráficas simples</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ecuaciones Lineales -->
+                <div class="space-y-6">
+                    <div class="bg-purple-50 dark:bg-purple-900/20 p-4 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-3">📏 Ecuaciones Lineales</h3>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-lg mb-3">¿Qué es una ecuación lineal?</h4>
+                            <div class="math-formula mb-4">
+                                Forma: ax + b = 0<br>
+                                Solución: x = -b/a
+                            </div>
+                            <p class="text-gray-700 dark:text-gray-300 mb-4">
+                                Es como una balanza: lo que está en un lado debe ser igual a lo del otro lado.
+                                Solo tiene una incógnita (x) y no tiene exponentes.
+                            </p>
+                        </div>
+
+                        <!-- Ejemplos matemáticos simples -->
+                        <h4 class="font-semibold mb-3 text-lg">🧮 Ejemplos Paso a Paso</h4>
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded mb-4">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <p><strong>Ejemplo 1:</strong> 2x + 6 = 0</p>
+                                    <p><strong>Pasos:</strong></p>
+                                    <ol class="text-sm space-y-1 ml-4">
+                                        <li>1. Tenemos: 2x + 6 = 0</li>
+                                        <li>2. Restamos 6 de ambos lados: 2x = -6</li>
+                                        <li>3. Dividimos entre 2: x = -6/2</li>
+                                        <li>4. Simplificamos: x = -3</li>
+                                    </ol>
+                                    <p class="text-green-600 dark:text-green-400 mt-2">
+                                        <strong>Verificación:</strong> 2(-3) + 6 = 0 ✓
+                                    </p>
+                                </div>
+                                <div>
+                                    <p><strong>Ejemplo 2:</strong> 5x - 15 = 0</p>
+                                    <p><strong>Pasos:</strong></p>
+                                    <ol class="text-sm space-y-1 ml-4">
+                                        <li>1. Tenemos: 5x - 15 = 0</li>
+                                        <li>2. Sumamos 15 a ambos lados: 5x = 15</li>
+                                        <li>3. Dividimos entre 5: x = 15/5</li>
+                                        <li>4. Simplificamos: x = 3</li>
+                                    </ol>
+                                    <p class="text-green-600 dark:text-green-400 mt-2">
+                                        <strong>Verificación:</strong> 5(3) - 15 = 0 ✓
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ejemplos básicos en Python -->
+                        <h4 class="font-semibold mb-3 text-lg">🐍 Ejemplos Básicos en Python</h4>
+                        
+                        <!-- Ejemplo 1: Resolver ecuación simple -->
+                        <div class="code-container mb-4">
+                            <div class="code-title">📝 Ejemplo 1: Resolver Ecuación Lineal Simple</div>
+                            <pre><code class="language-python"># Resolver ecuaciones lineales: ax + b = 0
+print("=== RESOLVIENDO ECUACIONES LINEALES ===")
+
+# Ecuación: 2x + 6 = 0
+print("Ecuación: 2x + 6 = 0")
+
+# Los valores de la ecuación ax + b = 0
+a = 2  # Coeficiente de x
+b = 6  # Término independiente
+
+print(f"a = {a} (coeficiente de x)")
+print(f"b = {b} (término independiente)")
+
+# Fórmula: x = -b/a
+if a != 0:  # Verificamos que no dividamos entre 0
+    x = -b / a
+    print(f"\nSolución:")
+    print(f"x = -b/a = -({b})/{a} = {x}")
+    
+    # Verificar la solución
+    verificacion = a * x + b
+    print(f"\nVerificación:")
+    print(f"{a} × {x} + {b} = {verificacion}")
+    
+    if abs(verificacion) < 0.0001:  # Casi cero (por decimales)
+        print("✓ ¡La solución es correcta!")
+    else:
+        print("✗ Algo salió mal")
+else:
+    print("Error: No se puede dividir entre 0")
+
+print("\n" + "="*40)
+
+# Otra ecuación: 5x - 15 = 0
+print("Ecuación: 5x - 15 = 0")
+
+a2 = 5
+b2 = -15
+
+print(f"a = {a2}, b = {b2}")
+
+x2 = -b2 / a2
+print(f"x = -({b2})/{a2} = {x2}")
+
+# Verificar
+verificacion2 = a2 * x2 + b2
+print(f"Verificación: {a2} × {x2} + {b2} = {verificacion2}")
+</code></pre>
+                        </div>
+
+                        <!-- Ejemplo 2: Calculadora de ecuaciones -->
+                        <div class="code-container mb-4">
+                            <div class="code-title">🔧 Ejemplo 2: Calculadora de Ecuaciones</div>
+                            <pre><code class="language-python"># Calculadora simple de ecuaciones lineales
+print("=== CALCULADORA DE ECUACIONES LINEALES ===")
+
+def resolver_ecuacion_lineal(a, b):
+    """
+    Resuelve una ecuación lineal ax + b = 0
+    """
+    print(f"\nResolviendo: {a}x + {b} = 0")
+    
+    if a == 0:
+        if b == 0:
+            return "Infinitas soluciones"
+        else:
+            return "No tiene solución"
+    else:
+        x = -b / a
+        return x
+
+# Probar con diferentes ecuaciones
+ecuaciones = [
+    (2, 6),    # 2x + 6 = 0
+    (5, -15),  # 5x - 15 = 0  
+    (1, -7),   # x - 7 = 0
+    (3, 0),    # 3x = 0
+    (0, 5),    # 0x + 5 = 0 (sin solución)
+    (0, 0)     # 0x + 0 = 0 (infinitas soluciones)
+]
+
+for i, (a, b) in enumerate(ecuaciones, 1):
+    print(f"\nEjemplo {i}:")
+    solucion = resolver_ecuacion_lineal(a, b)
+    
+    if isinstance(solucion, str):
+        print(f"Resultado: {solucion}")
+    else:
+        print(f"Solución: x = {solucion}")
+        
+        # Verificar
+        verificacion = a * solucion + b
+        print(f"Verificación: {a} × {solucion} + {b} = {verificacion}")
+
+print("\n¡Aprendiste a resolver ecuaciones lineales!")
+</code></pre>
+                        </div>
+
+                        <!-- Ejemplo 3: Aplicación en IA -->
+                        <div class="code-container mb-4">
+                            <div class="code-title">🧠 Ejemplo 3: Encontrar la Mejor Línea (IA Simple)</div>
+                            <pre><code class="language-python"># Encontrar la mejor línea para datos - ejemplo de IA básico
+print("=== ENCONTRAR LA MEJOR LÍNEA (IA BÁSICA) ===")
+
+# Imagina que tienes datos de horas de estudio vs nota final
+horas_estudio = [1, 2, 3, 4, 5]  # Horas que estudió cada alumno
+notas = [60, 70, 80, 90, 100]    # Nota que sacó cada alumno
+
+print("Datos de estudiantes:")
+for i in range(len(horas_estudio)):
+    print(f"Estudiante {i+1}: {horas_estudio[i]} horas → {notas[i]} puntos")
+
+# Queremos encontrar una fórmula: nota = m * horas + b
+# Donde m es la pendiente y b es el punto de inicio
+
+print("\nBuscamos una fórmula: nota = m × horas + b")
+
+# Método simple: usar el primer y último punto
+# Punto 1: (1, 60)
+# Punto 5: (5, 100)
+
+x1, y1 = horas_estudio[0], notas[0]  # Primer punto
+x2, y2 = horas_estudio[-1], notas[-1]  # Último punto
+
+print(f"Primer punto: ({x1}, {y1})")
+print(f"Último punto: ({x2}, {y2})")
+
+# Calcular la pendiente: m = (y2 - y1) / (x2 - x1)
+m = (y2 - y1) / (x2 - x1)
+print(f"Pendiente: m = ({y2} - {y1}) / ({x2} - {x1}) = {m}")
+
+# Calcular b usando: y = mx + b → b = y - mx
+b = y1 - m * x1
+print(f"Intercepto: b = {y1} - {m} × {x1} = {b}")
+
+print(f"\n¡Encontramos la fórmula!")
+print(f"nota = {m} × horas + {b}")
+
+# Probar la fórmula con todos los datos
+print("\nVerificando nuestra fórmula:")
+for i in range(len(horas_estudio)):
+    horas = horas_estudio[i]
+    nota_real = notas[i]
+    nota_predicha = m * horas + b
+    error = abs(nota_real - nota_predicha)
+    
+    print(f"Horas: {horas} → Real: {nota_real}, Predicha: {nota_predicha}, Error: {error}")
+
+# Hacer una predicción nueva
+nuevas_horas = 3.5
+prediccion = m * nuevas_horas + b
+print(f"\nPredicción: Si estudias {nuevas_horas} horas, tendrás {prediccion} puntos")
+
+print("\n¡Esto es básicamente cómo funciona la regresión lineal en IA!")
+</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Ecuaciones Cuadráticas -->
+                    <div class="bg-orange-50 dark:bg-orange-900/20 p-4 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-3">📊 Ecuaciones Cuadráticas</h3>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-lg mb-3">¿Qué es una ecuación cuadrática?</h4>
+                            <div class="math-formula mb-4">
+                                Forma: ax² + bx + c = 0<br>
+                                Fórmula: x = (-b ± √(b² - 4ac)) / 2a<br>
+                                Discriminante: Δ = b² - 4ac
+                            </div>
+                            <p class="text-gray-700 dark:text-gray-300 mb-4">
+                                Es como una ecuación lineal, pero tiene x² (x al cuadrado). 
+                                Su gráfica es una parábola (como una U). Puede tener 0, 1 ó 2 soluciones.
+                            </p>
+                            
+                            <div class="grid md:grid-cols-3 gap-4 mb-4">
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <h5 class="font-semibold">Δ > 0</h5>
+                                    <p class="text-sm">Dos soluciones diferentes</p>
+                                </div>
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <h5 class="font-semibold">Δ = 0</h5>
+                                    <p class="text-sm">Una solución (doble)</p>
+                                </div>
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <h5 class="font-semibold">Δ < 0</h5>
+                                    <p class="text-sm">No hay soluciones reales</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ejemplo matemático simple -->
+                        <h4 class="font-semibold mb-3 text-lg">🧮 Ejemplo Paso a Paso</h4>
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded mb-4">
+                            <p><strong>Ejemplo:</strong> x² - 5x + 6 = 0</p>
+                            <p><strong>Pasos:</strong></p>
+                            <ol class="text-sm space-y-1 ml-4">
+                                <li>1. Identificar: a = 1, b = -5, c = 6</li>
+                                <li>2. Calcular discriminante: Δ = (-5)² - 4(1)(6) = 25 - 24 = 1</li>
+                                <li>3. Como Δ > 0, hay dos soluciones</li>
+                                <li>4. x = (5 ± √1) / 2 = (5 ± 1) / 2</li>
+                                <li>5. x₁ = (5 + 1) / 2 = 3</li>
+                                <li>6. x₂ = (5 - 1) / 2 = 2</li>
+                            </ol>
+                            <p class="text-green-600 dark:text-green-400 mt-2">
+                                <strong>Verificación:</strong> 3² - 5(3) + 6 = 9 - 15 + 6 = 0 ✓
+                            </p>
+                        </div>
+
+                        <!-- Ejemplo en Python -->
+                        <div class="code-container mb-4">
+                            <div class="code-title">📝 Ejemplo: Resolver Ecuación Cuadrática</div>
+                            <pre><code class="language-python"># Resolver ecuaciones cuadráticas: ax² + bx + c = 0
+import math
+
+print("=== RESOLVIENDO ECUACIONES CUADRÁTICAS ===")
+
+def resolver_cuadratica(a, b, c):
+    """
+    Resuelve una ecuación cuadrática ax² + bx + c = 0
+    """
+    print(f"\nEcuación: {a}x² + {b}x + {c} = 0")
+    print(f"a = {a}, b = {b}, c = {c}")
+    
+    if a == 0:
+        print("No es una ecuación cuadrática (a = 0)")
+        return
+    
+    # Calcular el discriminante
+    discriminante = b**2 - 4*a*c
+    print(f"Discriminante = b² - 4ac = {b}² - 4({a})({c}) = {discriminante}")
+    
+    if discriminante > 0:
+        print("Discriminante > 0: Dos soluciones reales")
+        
+        # Calcular las dos soluciones
+        x1 = (-b + math.sqrt(discriminante)) / (2*a)
+        x2 = (-b - math.sqrt(discriminante)) / (2*a)
+        
+        print(f"x₁ = ({-b} + √{discriminante}) / {2*a} = {x1}")
+        print(f"x₂ = ({-b} - √{discriminante}) / {2*a} = {x2}")
+        
+        # Verificar las soluciones
+        ver1 = a * x1**2 + b * x1 + c
+        ver2 = a * x2**2 + b * x2 + c
+        print(f"Verificación x₁: {a}({x1})² + {b}({x1}) + {c} = {ver1}")
+        print(f"Verificación x₂: {a}({x2})² + {b}({x2}) + {c} = {ver2}")
+        
+    elif discriminante == 0:
+        print("Discriminante = 0: Una solución (raíz doble)")
+        
+        x = -b / (2*a)
+        print(f"x = {-b} / {2*a} = {x}")
+        
+        # Verificar
+        verificacion = a * x**2 + b * x + c
+        print(f"Verificación: {a}({x})² + {b}({x}) + {c} = {verificacion}")
+        
+    else:
+        print("Discriminante < 0: No hay soluciones reales")
+        print("(La parábola no toca el eje x)")
+
+# Probar con diferentes ejemplos
+print("Ejemplo 1:")
+resolver_cuadratica(1, -5, 6)  # x² - 5x + 6 = 0
+
+print("\n" + "="*50)
+print("Ejemplo 2:")
+resolver_cuadratica(1, -4, 4)  # x² - 4x + 4 = 0
+
+print("\n" + "="*50)
+print("Ejemplo 3:")
+resolver_cuadratica(1, 2, 5)   # x² + 2x + 5 = 0
+
+print("\n¡Ya sabes resolver ecuaciones cuadráticas!")
+</code></pre>
+                        </div>
+
+                        <!-- Caso práctico simple -->
+                        <div class="code-container mb-4">
+                            <div class="code-title">🎯 Ejemplo: Optimización Simple (IA)</div>
+                            <pre><code class="language-python"># Encontrar el mínimo de una función cuadrática - básico para IA
+print("=== ENCONTRAR EL PUNTO MÍNIMO ===")
+print("(Importante para optimización en IA)")
+
+# Función cuadrática: f(x) = x² - 4x + 5
+# Queremos encontrar el valor de x que hace f(x) mínimo
+
+print("Función: f(x) = x² - 4x + 5")
+print("Queremos encontrar el mínimo")
+
+# Para una función ax² + bx + c, el mínimo está en x = -b/(2a)
+a = 1
+b = -4  
+c = 5
+
+x_minimo = -b / (2 * a)
+valor_minimo = a * x_minimo**2 + b * x_minimo + c
+
+print(f"\nCoeficientes: a = {a}, b = {b}, c = {c}")
+print(f"Punto mínimo: x = -b/(2a) = -({b})/(2×{a}) = {x_minimo}")
+print(f"Valor mínimo: f({x_minimo}) = {valor_minimo}")
+
+# Verificar calculando algunos puntos alrededor
+print(f"\nVerificación - valores alrededor del mínimo:")
+puntos_prueba = [x_minimo - 1, x_minimo, x_minimo + 1]
+
+for x in puntos_prueba:
+    y = a * x**2 + b * x + c
+    print(f"f({x}) = {x}² - 4({x}) + 5 = {y}")
+
+print(f"\n✓ El mínimo está en x = {x_minimo} con valor {valor_minimo}")
+
+# Aplicación en IA: Error mínimo
+print(f"\nAplicación en IA:")
+print(f"Si esta función representa el error de un modelo,")
+print(f"el mejor parámetro es x = {x_minimo}")
+print(f"porque produce el error mínimo de {valor_minimo}")
+
+print("\nEsto es la base de la optimización en machine learning!")
+</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vectores -->
+        <section id="vectores" class="content-section hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mb-6">
+                <h2 class="text-3xl font-bold text-primary mb-4">3. Vectores</h2>
+                
+                <!-- Introducción simple -->
+                <div class="bg-cyan-50 dark:bg-cyan-900/20 p-4 rounded-lg mb-6">
+                    <h3 class="text-2xl font-semibold mb-4">📚 ¿Qué es un Vector?</h3>
+                    <p class="text-gray-700 dark:text-gray-300 mb-4">
+                        Un vector es como una lista de números que van juntos. Por ejemplo, tu ubicación se puede 
+                        representar con un vector [x, y]. En IA, los vectores representan datos: una imagen, 
+                        las características de una persona, o las palabras en un texto.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                            <h4 class="font-semibold text-lg mb-2">🎯 Ejemplos en la vida real</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• Tu ubicación: [latitud, longitud]</li>
+                                <li>• Color RGB: [rojo, verde, azul]</li>
+                                <li>• Calificaciones: [matemáticas, español, ciencias]</li>
+                                <li>• Características de persona: [edad, altura, peso]</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                            <h4 class="font-semibold text-lg mb-2">🧠 En IA se usan para</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• Representar características de datos</li>
+                                <li>• Calcular similitudes entre objetos</li>
+                                <li>• Entrenar modelos de machine learning</li>
+                                <li>• Procesar imágenes y texto</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Operaciones básicas -->
+                <div class="space-y-6">
+                    <div class="bg-cyan-50 dark:bg-cyan-900/20 p-4 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-3">🔢 Operaciones con Vectores</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-4 mb-6">
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold">Suma de Vectores</h4>
+                                <div class="math-formula">
+                                    [a₁, a₂] + [b₁, b₂] = [a₁+b₁, a₂+b₂]
+                                </div>
+                                <p class="text-sm mt-2">Sumar elemento por elemento</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold">Resta de Vectores</h4>
+                                <div class="math-formula">
+                                    [a₁, a₂] - [b₁, b₂] = [a₁-b₁, a₂-b₂]
+                                </div>
+                                <p class="text-sm mt-2">Restar elemento por elemento</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold">Multiplicación por Escalar</h4>
+                                <div class="math-formula">
+                                    k × [a₁, a₂] = [k×a₁, k×a₂]
+                                </div>
+                                <p class="text-sm mt-2">Multiplicar cada elemento por el número</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold">Producto Escalar (Dot Product)</h4>
+                                <div class="math-formula">
+                                    [a₁, a₂] · [b₁, b₂] = a₁×b₁ + a₂×b₂
+                                </div>
+                                <p class="text-sm mt-2">Multiplicar y sumar todo</p>
+                            </div>
+                        </div>
+
+                        <!-- Ejemplos matemáticos simples -->
+                        <h4 class="font-semibold mb-3 text-lg">🧮 Ejemplos Simples</h4>
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded mb-4">
+                            <div class="space-y-3">
+                                <div>
+                                    <p><strong>Dados:</strong> u⃗ = [2, 3] y v⃗ = [4, 1]</p>
+                                </div>
+                                <div>
+                                    <p><strong>Suma:</strong> u⃗ + v⃗ = [2+4, 3+1] = [6, 4]</p>
+                                </div>
+                                <div>
+                                    <p><strong>Resta:</strong> u⃗ - v⃗ = [2-4, 3-1] = [-2, 2]</p>
+                                </div>
+                                <div>
+                                    <p><strong>Escalar (×3):</strong> 3 × u⃗ = [3×2, 3×3] = [6, 9]</p>
+                                </div>
+                                <div>
+                                    <p><strong>Producto escalar:</strong> u⃗ · v⃗ = 2×4 + 3×1 = 8 + 3 = 11</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ejemplos básicos en Python -->
+                        <h4 class="font-semibold mb-3 text-lg">🐍 Ejemplos Básicos en Python</h4>
+                        
+                        <!-- Ejemplo 1: Vectores como listas -->
+                        <div class="code-container mb-4">
+                            <div class="code-title">📝 Ejemplo 1: Trabajar con Vectores</div>
+                            <pre><code class="language-python"># Trabajar con vectores usando listas de Python
+print("=== TRABAJANDO CON VECTORES ===")
+
+# Crear vectores (como listas)
+vector_a = [2, 3, 1]  # Vector de 3 dimensiones
+vector_b = [4, -1, 2]  # Otro vector de 3 dimensiones
+
+print(f"Vector A: {vector_a}")
+print(f"Vector B: {vector_b}")
+
+# 1. SUMA DE VECTORES
+print(f"\n1. SUMA DE VECTORES:")
+print(f"A + B = [a₁+b₁, a₂+b₂, a₃+b₃]")
+
+suma = []  # Lista vacía para el resultado
+for i in range(len(vector_a)):
+    resultado_elemento = vector_a[i] + vector_b[i]
+    suma.append(resultado_elemento)
+    print(f"Posición {i}: {vector_a[i]} + {vector_b[i]} = {resultado_elemento}")
+
+print(f"Resultado: A + B = {suma}")
+
+# 2. RESTA DE VECTORES
+print(f"\n2. RESTA DE VECTORES:")
+print(f"A - B = [a₁-b₁, a₂-b₂, a₃-b₃]")
+
+resta = []
+for i in range(len(vector_a)):
+    resultado_elemento = vector_a[i] - vector_b[i]
+    resta.append(resultado_elemento)
+    print(f"Posición {i}: {vector_a[i]} - {vector_b[i]} = {resultado_elemento}")
+
+print(f"Resultado: A - B = {resta}")
+
+# 3. MULTIPLICACIÓN POR ESCALAR
+print(f"\n3. MULTIPLICACIÓN POR ESCALAR:")
+escalar = 3
+print(f"Multiplicar A por {escalar}")
+
+multiplicacion = []
+for i in range(len(vector_a)):
+    resultado_elemento = escalar * vector_a[i]
+    multiplicacion.append(resultado_elemento)
+    print(f"Posición {i}: {escalar} × {vector_a[i]} = {resultado_elemento}")
+
+print(f"Resultado: {escalar} × A = {multiplicacion}")
+
+# 4. PRODUCTO ESCALAR (DOT PRODUCT)
+print(f"\n4. PRODUCTO ESCALAR:")
+print(f"A · B = a₁×b₁ + a₂×b₂ + a₃×b₃")
+
+producto_escalar = 0  # Empezamos con 0
+for i in range(len(vector_a)):
+    producto_elemento = vector_a[i] * vector_b[i]
+    producto_escalar += producto_elemento
+    print(f"Posición {i}: {vector_a[i]} × {vector_b[i]} = {producto_elemento}")
+
+print(f"Suma total: {producto_escalar}")
+print(f"Resultado: A · B = {producto_escalar}")
+
+print(f"\n¡Aprendiste las operaciones básicas con vectores!")
+</code></pre>
+                        </div>
+
+                        <!-- Ejemplo 2: Funciones para vectores -->
+                        <div class="code-container mb-4">
+                            <div class="code-title">🔧 Ejemplo 2: Funciones para Vectores</div>
+                            <pre><code class="language-python"># Crear funciones para trabajar más fácil con vectores
+print("=== FUNCIONES PARA VECTORES ===")
+
+def sumar_vectores(v1, v2):
+    """Suma dos vectores elemento por elemento"""
+    if len(v1) != len(v2):
+        print("Error: Los vectores deben tener el mismo tamaño")
+        return None
+    
+    resultado = []
+    for i in range(len(v1)):
+        resultado.append(v1[i] + v2[i])
+    return resultado
+
+def restar_vectores(v1, v2):
+    """Resta dos vectores elemento por elemento"""
+    if len(v1) != len(v2):
+        print("Error: Los vectores deben tener el mismo tamaño")
+        return None
+    
+    resultado = []
+    for i in range(len(v1)):
+        resultado.append(v1[i] - v2[i])
+    return resultado
+
+def multiplicar_escalar(vector, escalar):
+    """Multiplica un vector por un número"""
+    resultado = []
+    for elemento in vector:
+        resultado.append(elemento * escalar)
+    return resultado
+
+def producto_escalar(v1, v2):
+    """Calcula el producto escalar de dos vectores"""
+    if len(v1) != len(v2):
+        print("Error: Los vectores deben tener el mismo tamaño")
+        return None
+    
+    resultado = 0
+    for i in range(len(v1)):
+        resultado += v1[i] * v2[i]
+    return resultado
+
+def magnitud_vector(vector):
+    """Calcula la magnitud (tamaño) de un vector"""
+    # Magnitud = √(a₁² + a₂² + ... + aₙ²)
+    suma_cuadrados = 0
+    for elemento in vector:
+        suma_cuadrados += elemento ** 2
+    
+    magnitud = suma_cuadrados ** 0.5  # Raíz cuadrada
+    return magnitud
+
+# Probar las funciones
+print("Probando nuestras funciones de vectores:")
+
+# Vectores de ejemplo
+u = [3, 4]  # Vector 2D
+v = [1, 2]  # Otro vector 2D
+
+print(f"Vector u: {u}")
+print(f"Vector v: {v}")
+
+# Probar todas las operaciones
+suma = sumar_vectores(u, v)
+print(f"u + v = {suma}")
+
+resta = restar_vectores(u, v)
+print(f"u - v = {resta}")
+
+escalar_u = multiplicar_escalar(u, 2)
+print(f"2 × u = {escalar_u}")
+
+dot_product = producto_escalar(u, v)
+print(f"u · v = {dot_product}")
+
+magnitud_u = magnitud_vector(u)
+print(f"Magnitud de u = {magnitud_u}")
+
+magnitud_v = magnitud_vector(v)
+print(f"Magnitud de v = {magnitud_v}")
+
+print(f"\n¡Ya tienes tus propias funciones para vectores!")
+</code></pre>
+                        </div>
+
+                        <!-- Ejemplo 3: Aplicación en IA simple -->
+                        <div class="code-container mb-4">
+                            <div class="code-title">🧠 Ejemplo 3: Similitud entre Objetos (IA)</div>
+                            <pre><code class="language-python"># Usar vectores para medir similitud - aplicación básica de IA
+print("=== SIMILITUD ENTRE OBJETOS ===")
+print("(Concepto básico usado en IA)")
+
+# Representar personas como vectores
+# [edad, altura_cm, peso_kg]
+persona1 = [25, 170, 70]  # Persona joven, altura media, peso medio
+persona2 = [27, 175, 75]  # Persona similar a la primera
+persona3 = [50, 160, 90]  # Persona muy diferente
+
+print("Representamos personas como vectores:")
+print(f"Persona 1 [edad, altura, peso]: {persona1}")
+print(f"Persona 2 [edad, altura, peso]: {persona2}")
+print(f"Persona 3 [edad, altura, peso]: {persona3}")
+
+def calcular_distancia(vector1, vector2):
+    """
+    Calcula la distancia entre dos vectores
+    Distancia pequeña = objetos similares
+    Distancia grande = objetos diferentes
+    """
+    if len(vector1) != len(vector2):
+        return None
+    
+    # Distancia euclidiana: √((a₁-b₁)² + (a₂-b₂)² + ...)
+    suma_diferencias_cuadradas = 0
+    
+    print(f"\nCalculando distancia entre {vector1} y {vector2}:")
+    for i in range(len(vector1)):
+        diferencia = vector1[i] - vector2[i]
+        diferencia_cuadrada = diferencia ** 2
+        suma_diferencias_cuadradas += diferencia_cuadrada
+        
+        print(f"Dimensión {i+1}: ({vector1[i]} - {vector2[i]})² = {diferencia_cuadrada}")
+    
+    distancia = suma_diferencias_cuadradas ** 0.5
+    print(f"Distancia total: √{suma_diferencias_cuadradas} = {distancia:.2f}")
+    
+    return distancia
+
+# Calcular similitudes
+print(f"\nComparando similitudes:")
+
+distancia_1_2 = calcular_distancia(persona1, persona2)
+distancia_1_3 = calcular_distancia(persona1, persona3)
+distancia_2_3 = calcular_distancia(persona2, persona3)
+
+print(f"\nResultados:")
+print(f"Distancia entre Persona 1 y 2: {distancia_1_2:.2f}")
+print(f"Distancia entre Persona 1 y 3: {distancia_1_3:.2f}")
+print(f"Distancia entre Persona 2 y 3: {distancia_2_3:.2f}")
+
+# Interpretar resultados
+print(f"\nInterpretación:")
+if distancia_1_2 < distancia_1_3:
+    print("✓ Persona 1 es más similar a Persona 2 que a Persona 3")
+else:
+    print("✓ Persona 1 es más similar a Persona 3 que a Persona 2")
+
+# Aplicación en IA
+print(f"\nAplicación en IA:")
+print("- Sistemas de recomendación (usuarios similares)")
+print("- Clasificación de datos (agrupar elementos parecidos)")
+print("- Búsqueda de imágenes similares")
+print("- Detección de fraudes (transacciones anormales)")
+
+print(f"\n¡Acabas de aplicar un concepto fundamental de IA!")
+</code></pre>
+                        </div>
+
+                        <!-- Ejemplo 4: Vectores en ML simple -->
+                        <div class="code-container mb-4">
+                            <div class="code-title">🎯 Ejemplo 4: Predicción Simple con Vectores</div>
+                            <pre><code class="language-python"># Predicción simple usando vectores - intro a Machine Learning
+print("=== PREDICCIÓN CON VECTORES ===")
+print("(Introducción a Machine Learning)")
+
+# Datos de casas: [habitaciones, baños, metros_cuadrados]
+# y sus precios conocidos
+casas_conocidas = [
+    [2, 1, 80],   # Casa pequeña
+    [3, 2, 120],  # Casa mediana
+    [4, 3, 200],  # Casa grande
+    [5, 4, 300]   # Casa muy grande
+]
+
+precios_conocidos = [100000, 150000, 250000, 400000]  # Precios en pesos
+
+print("Datos de entrenamiento (casas conocidas):")
+for i, casa in enumerate(casas_conocidas):
+    print(f"Casa {i+1}: {casa} → ${precios_conocidos[i]:,}")
+
+# Casa nueva que queremos predecir
+casa_nueva = [3, 2, 140]  # 3 habitaciones, 2 baños, 140 m²
+print(f"\nCasa nueva a predecir: {casa_nueva}")
+
+def predecir_precio_simple(casa_nueva, casas_conocidas, precios_conocidos):
+    """
+    Predicción simple: encontrar la casa más similar y usar su precio
+    """
+    print(f"\nBuscando la casa más similar...")
+    
+    distancia_minima = float('inf')  # Infinito
+    precio_predicho = 0
+    casa_mas_similar = None
+    
+    for i, casa_conocida in enumerate(casas_conocidas):
+        # Calcular distancia
+        distancia = 0
+        for j in range(len(casa_nueva)):
+            diferencia = casa_nueva[j] - casa_conocida[j]
+            distancia += diferencia ** 2
+        
+        distancia = distancia ** 0.5
+        
+        print(f"Distancia a casa {i+1} {casa_conocida}: {distancia:.2f}")
+        
+        if distancia < distancia_minima:
+            distancia_minima = distancia
+            precio_predicho = precios_conocidos[i]
+            casa_mas_similar = casa_conocida
+    
+    print(f"\nCasa más similar: {casa_mas_similar}")
+    print(f"Distancia mínima: {distancia_minima:.2f}")
+    print(f"Precio predicho: ${precio_predicho:,}")
+    
+    return precio_predicho
+
+# Hacer predicción
+precio_estimado = predecir_precio_simple(casa_nueva, casas_conocidas, precios_conocidos)
+
+print(f"\nPredicción final:")
+print(f"Casa {casa_nueva} → Precio estimado: ${precio_estimado:,}")
+
+# Método alternativo: promedio ponderado
+print(f"\n" + "="*50)
+print("MÉTODO ALTERNATIVO: Promedio ponderado")
+
+def predecir_precio_ponderado(casa_nueva, casas_conocidas, precios_conocidos):
+    """
+    Usa todas las casas, pero da más peso a las más similares
+    """
+    pesos_total = 0
+    precio_ponderado = 0
+    
+    print(f"Calculando promedio ponderado...")
+    
+    for i, casa_conocida in enumerate(casas_conocidas):
+        # Calcular distancia
+        distancia = 0
+        for j in range(len(casa_nueva)):
+            diferencia = casa_nueva[j] - casa_conocida[j]
+            distancia += diferencia ** 2
+        distancia = distancia ** 0.5
+        
+        # Peso = 1 / (1 + distancia) -> más similar = más peso
+        peso = 1 / (1 + distancia)
+        precio = precios_conocidos[i]
+        
+        precio_ponderado += peso * precio
+        pesos_total += peso
+        
+        print(f"Casa {i+1}: distancia={distancia:.2f}, peso={peso:.3f}, precio=${precio:,}")
+    
+    precio_final = precio_ponderado / pesos_total
+    print(f"Precio promedio ponderado: ${precio_final:,.0f}")
+    
+    return precio_final
+
+precio_ponderado = predecir_precio_ponderado(casa_nueva, casas_conocidas, precios_conocidos)
+
+print(f"\n🎯 COMPARACIÓN DE MÉTODOS:")
+print(f"Método 1 (más similar): ${precio_estimado:,}")
+print(f"Método 2 (ponderado): ${precio_ponderado:,.0f}")
+
+print(f"\n¡Acabas de implementar tu primer algoritmo de Machine Learning!")
+print("Esto es la base de algoritmos como k-NN (k-Nearest Neighbors)")
+</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Matrices -->
+        <section id="matrices" class="content-section hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mb-6">
+                <h2 class="text-3xl font-bold text-primary mb-4">4. Matrices</h2>
+                
+                <!-- Introducción simple -->
+                <div class="bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded-lg mb-6">
+                    <h3 class="text-2xl font-semibold mb-4">📚 ¿Qué es una Matriz?</h3>
+                    <p class="text-gray-700 dark:text-gray-300 mb-4">
+                        Una matriz es como una tabla de números organizados en filas y columnas. 
+                        Es como una hoja de cálculo de Excel. En IA, las matrices representan datos organizados: 
+                        imágenes (pixeles), bases de datos, o transformaciones matemáticas.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                            <h4 class="font-semibold text-lg mb-2">🎯 Ejemplos en la vida real</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• Imagen digital (matriz de pixeles)</li>
+                                <li>• Tabla de calificaciones (estudiantes × materias)</li>
+                                <li>• Horario de clases (horas × días)</li>
+                                <li>• Distancias entre ciudades</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                            <h4 class="font-semibold text-lg mb-2">🧠 En IA se usan para</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• Procesar imágenes y videos</li>
+                                <li>• Almacenar pesos de redes neuronales</li>
+                                <li>• Transformar y rotar objetos</li>
+                                <li>• Resolver sistemas de ecuaciones</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Operaciones básicas -->
+                <div class="space-y-6">
+                    <div class="bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-3">🔢 Operaciones con Matrices</h3>
+                        
+                        <!-- Definición visual -->
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded mb-4">
+                            <h4 class="font-semibold mb-2">Representación de una matriz 2×3:</h4>
+                            <div class="font-mono text-center text-sm bg-gray-100 dark:bg-gray-600 p-3 rounded">
+                                <p>A = | a₁₁  a₁₂  a₁₃ |</p>
+                                <p>    | a₂₁  a₂₂  a₂₃ |</p>
+                            </div>
+                            <p class="text-sm mt-2">2 filas, 3 columnas</p>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4 mb-6">
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold">Suma de Matrices</h4>
+                                <div class="math-formula">
+                                    Solo matrices del mismo tamaño<br>
+                                    [a b] + [e f] = [a+e b+f]<br>
+                                    [c d]   [g h]   [c+g d+h]
+                                </div>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold">Multiplicación por Escalar</h4>
+                                <div class="math-formula">
+                                    k × [a b] = [k×a k×b]<br>
+                                        [c d]   [k×c k×d]
+                                </div>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold">Multiplicación de Matrices</h4>
+                                <div class="math-formula">
+                                    A(m×n) × B(n×p) = C(m×p)<br>
+                                    C[i,j] = Σ A[i,k] × B[k,j]
+                                </div>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold">Transposición</h4>
+                                <div class="math-formula">
+                                    Filas ↔ Columnas<br>
+                                    [a b]ᵀ = [a c]<br>
+                                    [c d]    [b d]
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ejemplos matemáticos simples -->
+                        <h4 class="font-semibold mb-3 text-lg">🧮 Ejemplos Paso a Paso</h4>
+                        <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded mb-4">
+                            <div class="space-y-4">
+                                <div>
+                                    <p><strong>Suma de matrices 2×2:</strong></p>
+                                    <div class="font-mono text-sm">
+                                        <p>[1 2] + [5 6] = [1+5 2+6] = [6 8]</p>
+                                        <p>[3 4]   [7 8]   [3+7 4+8]   [10 12]</p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p><strong>Multiplicación por escalar:</strong></p>
+                                    <div class="font-mono text-sm">
+                                        <p>3 × [1 2] = [3×1 3×2] = [3 6]</p>
+                                        <p>    [3 4]   [3×3 3×4]   [9 12]</p>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p><strong>Multiplicación de matrices:</strong></p>
+                                    <div class="font-mono text-sm">
+                                        <p>[1 2] × [5 6] = [1×5+2×7 1×6+2×8] = [19 22]</p>
+                                        <p>[3 4]   [7 8]   [3×5+4×7 3×6+4×8]   [43 50]</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ejemplos básicos en Python -->
+                        <h4 class="font-semibold mb-3 text-lg">🐍 Ejemplos Básicos en Python</h4>
+                        
+                        <!-- Ejemplo 1: Matrices como listas -->
+                        <div class="code-container mb-4">
+                            <div class="code-title">📝 Ejemplo 1: Crear y Mostrar Matrices</div>
+                            <pre><code class="language-python"># Trabajar con matrices usando listas de listas
+print("=== TRABAJANDO CON MATRICES ===")
+
+# Crear una matriz 2×3 (2 filas, 3 columnas)
+matriz_A = [
+    [1, 2, 3],  # Primera fila
+    [4, 5, 6]   # Segunda fila
+]
+
+# Crear otra matriz 2×3
+matriz_B = [
+    [7, 8, 9],
+    [10, 11, 12]
+]
+
+print("Matriz A:")
+for i, fila in enumerate(matriz_A):
+    print(f"Fila {i+1}: {fila}")
+
+print("\nMatriz B:")
+for i, fila in enumerate(matriz_B):
+    print(f"Fila {i+1}: {fila}")
+
+# Información sobre las matrices
+filas_A = len(matriz_A)
+columnas_A = len(matriz_A[0])
+
+print(f"\nInformación de Matriz A:")
+print(f"Número de filas: {filas_A}")
+print(f"Número de columnas: {columnas_A}")
+print(f"Tamaño: {filas_A}×{columnas_A}")
+
+# Acceder a elementos específicos
+print(f"\nAccediendo a elementos:")
+print(f"Elemento en fila 1, columna 1: {matriz_A[0][0]}")
+print(f"Elemento en fila 1, columna 3: {matriz_A[0][2]}")
+print(f"Elemento en fila 2, columna 2: {matriz_A[1][1]}")
+
+# Mostrar matriz de forma bonita
+def mostrar_matriz(matriz, nombre):
+    """Función para mostrar matrices de forma ordenada"""
+    print(f"\n{nombre}:")
+    for fila in matriz:
+        fila_str = "| "
+        for elemento in fila:
+            fila_str += f"{elemento:3} "
+        fila_str += "|"
+        print(fila_str)
+
+mostrar_matriz(matriz_A, "Matriz A")
+mostrar_matriz(matriz_B, "Matriz B")
+
+print("\n¡Aprendiste a crear y mostrar matrices!")
+</code></pre>
+                        </div>
+
+                        <!-- Ejemplo 2: Operaciones básicas -->
+                        <div class="code-container mb-4">
+                            <div class="code-title">🔧 Ejemplo 2: Operaciones Básicas con Matrices</div>
+                            <pre><code class="language-python"># Operaciones básicas con matrices
+print("=== OPERACIONES CON MATRICES ===")
+
+def sumar_matrices(A, B):
+    """Suma dos matrices del mismo tamaño"""
+    # Verificar que tengan el mismo tamaño
+    if len(A) != len(B) or len(A[0]) != len(B[0]):
+        print("Error: Las matrices deben tener el mismo tamaño")
+        return None
+    
+    print("Sumando matrices elemento por elemento:")
+    resultado = []
+    
+    for i in range(len(A)):  # Para cada fila
+        fila_resultado = []
+        for j in range(len(A[0])):  # Para cada columna
+            suma_elemento = A[i][j] + B[i][j]
+            fila_resultado.append(suma_elemento)
+            print(f"Posición [{i+1},{j+1}]: {A[i][j]} + {B[i][j]} = {suma_elemento}")
+        resultado.append(fila_resultado)
+    
+    return resultado
+
+def multiplicar_por_escalar(matriz, escalar):
+    """Multiplica una matriz por un número"""
+    print(f"Multiplicando matriz por {escalar}:")
+    resultado = []
+    
+    for i in range(len(matriz)):  # Para cada fila
+        fila_resultado = []
+        for j in range(len(matriz[0])):  # Para cada columna
+            producto = escalar * matriz[i][j]
+            fila_resultado.append(producto)
+            print(f"Posición [{i+1},{j+1}]: {escalar} × {matriz[i][j]} = {producto}")
+        resultado.append(fila_resultado)
+    
+    return resultado
+
+def transponer_matriz(matriz):
+    """Convierte filas en columnas y viceversa"""
+    print("Transponiendo matriz (filas ↔ columnas):")
+    filas = len(matriz)
+    columnas = len(matriz[0])
+    
+    # Crear matriz transpuesta (columnas × filas)
+    resultado = []
+    for j in range(columnas):  # Nueva fila = columna original
+        nueva_fila = []
+        for i in range(filas):  # Nueva columna = fila original
+            elemento = matriz[i][j]
+            nueva_fila.append(elemento)
+            print(f"Original[{i+1},{j+1}] → Transpuesta[{j+1},{i+1}]: {elemento}")
+        resultado.append(nueva_fila)
+    
+    return resultado
+
+# Matrices de ejemplo
+A = [[1, 2, 3], [4, 5, 6]]
+B = [[7, 8, 9], [10, 11, 12]]
+
+print("Matriz A:", A)
+print("Matriz B:", B)
+
+# 1. SUMA
+print(f"\n1. SUMA DE MATRICES:")
+suma = sumar_matrices(A, B)
+print(f"Resultado: {suma}")
+
+# 2. MULTIPLICACIÓN POR ESCALAR
+print(f"\n2. MULTIPLICACIÓN POR ESCALAR:")
+escalar_resultado = multiplicar_por_escalar(A, 3)
+print(f"Resultado: {escalar_resultado}")
+
+# 3. TRANSPOSICIÓN
+print(f"\n3. TRANSPOSICIÓN:")
+transpuesta = transponer_matriz(A)
+print(f"Matriz original A: {A}")
+print(f"Matriz transpuesta: {transpuesta}")
+print(f"Tamaño cambió de {len(A)}×{len(A[0])} a {len(transpuesta)}×{len(transpuesta[0])}")
+
+print(f"\n¡Dominaste las operaciones básicas con matrices!")
+</code></pre>
+                        </div>
+
+                        <!-- Ejemplo 3: Multiplicación de matrices -->
+                        <div class="code-container mb-4">
+                            <div class="code-title">🎯 Ejemplo 3: Multiplicación de Matrices</div>
+                            <pre><code class="language-python"># Multiplicación de matrices - operación más compleja
+print("=== MULTIPLICACIÓN DE MATRICES ===")
+
+def puede_multiplicar(A, B):
+    """Verifica si se pueden multiplicar dos matrices"""
+    columnas_A = len(A[0])
+    filas_B = len(B)
+    
+    print(f"Matriz A: {len(A)}×{columnas_A}")
+    print(f"Matriz B: {filas_B}×{len(B[0])}")
+    
+    if columnas_A == filas_B:
+        print(f"✓ Se pueden multiplicar: columnas de A ({columnas_A}) = filas de B ({filas_B})")
+        return True
+    else:
+        print(f"✗ NO se pueden multiplicar: columnas de A ({columnas_A}) ≠ filas de B ({filas_B})")
+        return False
+
+def multiplicar_matrices(A, B):
+    """Multiplica dos matrices A × B"""
+    if not puede_multiplicar(A, B):
+        return None
+    
+    filas_A = len(A)
+    columnas_A = len(A[0])
+    columnas_B = len(B[0])
+    
+    print(f"\nResultado será de tamaño {filas_A}×{columnas_B}")
+    
+    # Crear matriz resultado llena de ceros
+    resultado = []
+    for i in range(filas_A):
+        fila = [0] * columnas_B
+        resultado.append(fila)
+    
+    # Calcular cada elemento del resultado
+    for i in range(filas_A):  # Para cada fila de A
+        for j in range(columnas_B):  # Para cada columna de B
+            print(f"\nCalculando elemento [{i+1},{j+1}]:")
+            
+            # Producto escalar de fila i de A con columna j de B
+            suma = 0
+            calculo_str = ""
+            
+            for k in range(columnas_A):
+                producto = A[i][k] * B[k][j]
+                suma += producto
+                
+                if k > 0:
+                    calculo_str += " + "
+                calculo_str += f"{A[i][k]}×{B[k][j]}"
+                
+                print(f"  {A[i][k]} × {B[k][j]} = {producto}")
+            
+            resultado[i][j] = suma
+            print(f"  Suma: {calculo_str} = {suma}")
+    
+    return resultado
+
+# Ejemplo 1: Matrices 2×2
+print("Ejemplo 1: Matrices 2×2")
+A1 = [[1, 2], [3, 4]]
+B1 = [[5, 6], [7, 8]]
+
+print(f"A = {A1}")
+print(f"B = {B1}")
+
+resultado1 = multiplicar_matrices(A1, B1)
+print(f"\nA × B = {resultado1}")
+
+print("\n" + "="*60)
+
+# Ejemplo 2: Matrices rectangulares
+print("Ejemplo 2: Matriz 2×3 × Matriz 3×2")
+A2 = [[1, 2, 3], [4, 5, 6]]
+B2 = [[7, 8], [9, 10], [11, 12]]
+
+print(f"A = {A2}")
+print(f"B = {B2}")
+
+resultado2 = multiplicar_matrices(A2, B2)
+print(f"\nA × B = {resultado2}")
+
+print("\n" + "="*60)
+
+# Ejemplo 3: Matrices que NO se pueden multiplicar
+print("Ejemplo 3: Matrices incompatibles")
+A3 = [[1, 2], [3, 4]]
+B3 = [[5, 6, 7], [8, 9, 10]]
+
+print(f"A = {A3}")
+print(f"B = {B3}")
+
+resultado3 = multiplicar_matrices(A3, B3)
+if resultado3 is None:
+    print("No se pudo realizar la multiplicación")
+
+print("\n¡Aprendiste a multiplicar matrices!")
+</code></pre>
+                        </div>
+
+                        <!-- Ejemplo 4: Aplicación en transformaciones -->
+                        <div class="code-container mb-4">
+                            <div class="code-title">🎮 Ejemplo 4: Transformaciones Geométricas (Gráficos/IA)</div>
+                            <pre><code class="language-python"># Usar matrices para transformar puntos - aplicación en gráficos e IA
+print("=== TRANSFORMACIONES GEOMÉTRICAS ===")
+print("(Usado en gráficos por computadora e IA)")
+
+def mostrar_punto(punto, nombre):
+    """Muestra un punto de forma clara"""
+    print(f"{nombre}: ({punto[0]}, {punto[1]})")
+
+def aplicar_transformacion(matriz_transformacion, punto):
+    """Aplica una transformación matricial a un punto"""
+    # Punto como vector columna: [[x], [y]]
+    punto_matriz = [[punto[0]], [punto[1]]]
+    
+    print(f"\nAplicando transformación:")
+    print(f"Matriz transformación: {matriz_transformacion}")
+    print(f"Punto original: {punto}")
+    
+    # Multiplicar matriz × punto
+    resultado = multiplicar_matrices(matriz_transformacion, punto_matriz)
+    
+    # Convertir resultado de vuelta a punto [x, y]
+    punto_transformado = [resultado[0][0], resultado[1][0]]
+    
+    return punto_transformado
+
+# Punto original
+punto_original = [3, 2]
+mostrar_punto(punto_original, "Punto original")
+
+print("\n" + "="*50)
+
+# 1. ROTACIÓN 90° en sentido antihorario
+print("1. ROTACIÓN 90° (antihorario)")
+matriz_rotacion_90 = [
+    [0, -1],  # cos(90°) = 0, -sin(90°) = -1
+    [1,  0]   # sin(90°) = 1,  cos(90°) = 0
+]
+
+punto_rotado = aplicar_transformacion(matriz_rotacion_90, punto_original)
+mostrar_punto(punto_rotado, "Punto después de rotación 90°")
+
+print("Verificación manual:")
+print(f"(3, 2) rotado 90° → (-2, 3) ✓")
+
+print("\n" + "="*50)
+
+# 2. ESCALAMIENTO (hacer más grande)
+print("2. ESCALAMIENTO (×2 en ambas direcciones)")
+matriz_escala = [
+    [2, 0],  # Escalar X por 2
+    [0, 2]   # Escalar Y por 2
+]
+
+punto_escalado = aplicar_transformacion(matriz_escala, punto_original)
+mostrar_punto(punto_escalado, "Punto después de escalamiento")
+
+print("\n" + "="*50)
+
+# 3. REFLEXIÓN (espejo sobre eje X)
+print("3. REFLEXIÓN sobre eje X")
+matriz_reflexion_x = [
+    [1,  0],  # X se mantiene igual
+    [0, -1]   # Y cambia de signo
+]
+
+punto_reflejado = aplicar_transformacion(matriz_reflexion_x, punto_original)
+mostrar_punto(punto_reflejado, "Punto después de reflexión")
+
+print("\n" + "="*50)
+
+# 4. TRANSFORMACIÓN COMBINADA
+print("4. TRANSFORMACIÓN COMBINADA")
+print("Primero escalar ×2, luego rotar 90°")
+
+# Aplicar escalamiento primero
+punto_temp = aplicar_transformacion(matriz_escala, punto_original)
+mostrar_punto(punto_temp, "Después de escalar")
+
+# Luego aplicar rotación
+punto_final = aplicar_transformacion(matriz_rotacion_90, punto_temp)
+mostrar_punto(punto_final, "Después de rotar")
+
+# Alternativa: matriz combinada
+print("\nAlternativa - matriz combinada:")
+matriz_combinada = multiplicar_matrices(matriz_rotacion_90, matriz_escala)
+print(f"Matriz combinada: {matriz_combinada}")
+
+punto_final_directo = aplicar_transformacion(matriz_combinada, punto_original)
+mostrar_punto(punto_final_directo, "Resultado directo")
+
+print(f"\n✓ Ambos métodos dan el mismo resultado: {punto_final == punto_final_directo}")
+
+print("\n🎯 APLICACIONES:")
+print("- Gráficos por computadora (videojuegos)")
+print("- Robótica (movimiento de brazos robóticos)")
+print("- Visión por computadora (corregir perspectiva)")
+print("- Realidad aumentada (posicionar objetos 3D)")
+print("- Machine Learning (transformar datos)")
+
+print("\n¡Acabas de aplicar álgebra lineal en transformaciones!")
+</code></pre>
+                        </div>
+
+                        <!-- Ejemplo 5: Aplicación en IA simple -->
+                        <div class="code-container mb-4">
+                            <div class="code-title">🧠 Ejemplo 5: Red Neuronal Simple con Matrices</div>
+                            <pre><code class="language-python"># Simulación simple de red neuronal usando matrices
+print("=== RED NEURONAL SIMPLE CON MATRICES ===")
+
+def sigmoid(x):
+    """Función de activación sigmoide simplificada"""
+    # Aproximación simple para evitar math.exp
+    if x > 0:
+        return 1 / (1 + 2**(-x))
+    else:
+        return 2**(x) / (1 + 2**(x))
+
+def mostrar_red():
+    """Muestra la estructura de nuestra red neuronal"""
+    print("Estructura de la red neuronal:")
+    print("Entrada (3 neuronas) → Capa oculta (2 neuronas) → Salida (1 neurona)")
+    print()
+    print("    x₁  \\")
+    print("    x₂  --- Capa oculta --- Salida")
+    print("    x₃  /")
+
+mostrar_red()
+
+# Datos de entrada (3 características)
+entrada = [[0.5], [0.8], [0.3]]  # Como matriz columna
+print(f"Entrada (3 características): {[entrada[i][0] for i in range(3)]}")
+
+# Pesos de entrada a capa oculta (2×3 matriz)
+# Cada fila = pesos que llegan a una neurona oculta
+pesos_entrada_oculta = [
+    [0.2, 0.4, 0.1],  # Pesos para neurona oculta 1
+    [0.3, 0.1, 0.5]   # Pesos para neurona oculta 2
+]
+
+print(f"\nPesos entrada → capa oculta:")
+for i, fila in enumerate(pesos_entrada_oculta):
+    print(f"Neurona oculta {i+1}: {fila}")
+
+# Cálculo de capa oculta
+print(f"\nCálculo de capa oculta:")
+print(f"Multiplicación de matrices: {len(pesos_entrada_oculta)}×{len(pesos_entrada_oculta[0])} × {len(entrada)}×1")
+
+resultado_oculta = multiplicar_matrices(pesos_entrada_oculta, entrada)
+print(f"Resultado antes de activación: {[resultado_oculta[i][0] for i in range(len(resultado_oculta))]}")
+
+# Aplicar función de activación
+activacion_oculta = []
+for i in range(len(resultado_oculta)):
+    valor_crudo = resultado_oculta[i][0]
+    valor_activado = sigmoid(valor_crudo)
+    activacion_oculta.append([valor_activado])
+    print(f"Neurona oculta {i+1}: sigmoid({valor_crudo:.3f}) = {valor_activado:.3f}")
+
+print(f"Salida capa oculta: {[activacion_oculta[i][0] for i in range(len(activacion_oculta))]}")
+
+# Pesos de capa oculta a salida (1×2 matriz)
+pesos_oculta_salida = [[0.6, 0.4]]  # Una sola neurona de salida
+
+print(f"\nPesos capa oculta → salida: {pesos_oculta_salida[0]}")
+
+# Cálculo de salida final
+print(f"\nCálculo de salida final:")
+resultado_salida = multiplicar_matrices(pesos_oculta_salida, activacion_oculta)
+valor_final_crudo = resultado_salida[0][0]
+valor_final = sigmoid(valor_final_crudo)
+
+print(f"Resultado antes de activación: {valor_final_crudo:.3f}")
+print(f"Salida final: sigmoid({valor_final_crudo:.3f}) = {valor_final:.3f}")
+
+# Interpretación del resultado
+print(f"\n🎯 INTERPRETACIÓN:")
+if valor_final > 0.5:
+    decision = "SÍ"
+    confianza = valor_final
+else:
+    decision = "NO"
+    confianza = 1 - valor_final
+
+print(f"Decisión de la red: {decision}")
+print(f"Confianza: {confianza:.1%}")
+
+# Resumen del proceso
+print(f"\n📊 RESUMEN DEL PROCESO:")
+print(f"1. Entrada: {[entrada[i][0] for i in range(3)]}")
+print(f"2. Capa oculta: {[round(activacion_oculta[i][0], 3) for i in range(len(activacion_oculta))]}")
+print(f"3. Salida final: {valor_final:.3f}")
+print(f"4. Decisión: {decision}")
+
+print(f"\n✨ ¡Acabas de simular una red neuronal usando matrices!")
+print("Esto es la base de cómo funcionan las redes neuronales reales")
+print("Solo que con miles o millones de neuronas y pesos")
+</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Examen Final (mismo que antes) -->
+        <section id="examen" class="content-section hidden">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 mb-6">
+                <h2 class="text-3xl font-bold text-red-600 mb-4">📝 Examen Final</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-6">Responde las 25 preguntas. Cada pregunta vale 1 punto.</p>
+                
+                <div id="exam-questions" class="space-y-6"></div>
+                
+                <div class="mt-6 text-center">
+                    <button onclick="submitExam()" id="submit-btn" class="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-lg font-semibold">
+                        Enviar Examen
+                    </button>
+                </div>
+                
+                <div id="exam-results" class="hidden mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                    <h3 class="text-xl font-bold mb-2">Resultados del Examen</h3>
+                    <div id="score-display" class="text-2xl font-bold mb-4"></div>
+                    <div id="answers-review"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white p-4 mt-12">
+        <div class="container mx-auto text-center">
+            <p class="text-lg font-semibold">👨‍🏫 INSTRUCTOR: GUNAR CASTRO IÑIGO</p>
+            <p class="text-sm opacity-75 mt-1">
+                "La educación es el arma más poderosa que puedes usar para cambiar el mundo" - Nelson Mandela
+            </p>
+            <p class="text-xs opacity-60 mt-2">
+                Curso diseñado para principiantes - Ejemplos simples y prácticos en Python
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode support
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Initialize code highlighting
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof hljs !== 'undefined') {
+                hljs.highlightAll();
+            }
+        });
+
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-white', 'bg-red-500');
+                btn.classList.add('text-gray-700', 'dark:text-gray-300', 'hover:bg-gray-200', 'dark:hover:bg-gray-700');
+            });
+            
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                if (btn.onclick.toString().includes(sectionId)) {
+                    btn.classList.remove('text-gray-700', 'dark:text-gray-300', 'hover:bg-gray-200', 'dark:hover:bg-gray-700');
+                    if (sectionId === 'examen') {
+                        btn.classList.add('bg-red-500', 'text-white');
+                    } else {
+                        btn.classList.add('bg-primary', 'text-white');
+                    }
+                }
+            });
+            
+            if (sectionId === 'examen' && !document.querySelector('#exam-questions .question')) {
+                generateExam();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('aritmetica');
+        });
+
+        // Expanded exam questions (25 questions)
+        const examQuestions = [
+            {
+                question: "¿Cuál de las siguientes es la propiedad conmutativa?",
+                options: ["a + b = b + a", "(a + b) + c = a + (b + c)", "a(b + c) = ab + ac", "a + 0 = a"],
+                correct: 0
+            },
+            {
+                question: "La propiedad distributiva se expresa como:",
+                options: ["a + b = b + a", "a × (b + c) = a × b + a × c", "(a × b) × c = a × (b × c)", "a × 1 = a"],
+                correct: 1
+            },
+            {
+                question: "En la ecuación 3x + 9 = 0, el valor de x es:",
+                options: ["3", "-3", "9", "-9"],
+                correct: 1
+            },
+            {
+                question: "¿Cuál es la fórmula cuadrática?",
+                options: ["x = -b/a", "x = (-b ± √(b² - 4ac)) / 2a", "x = b² - 4ac", "x = 2a/b"],
+                correct: 1
+            },
+            {
+                question: "Si u⃗ = [2, 3] y v⃗ = [1, 4], entonces u⃗ + v⃗ =",
+                options: ["[3, 7]", "[1, 1]", "[2, 12]", "[3, 1]"],
+                correct: 0
+            },
+            {
+                question: "El producto escalar de u⃗ = [2, 3] y v⃗ = [4, 1] es:",
+                options: ["8", "11", "6", "5"],
+                correct: 1
+            },
+            {
+                question: "¿Qué operación NO se puede realizar entre dos matrices?",
+                options: ["Suma", "Multiplicación", "División", "Transposición"],
+                correct: 2
+            },
+            {
+                question: "Para multiplicar dos matrices A×B, es necesario que:",
+                options: ["A y B tengan el mismo tamaño", "A tenga el mismo número de columnas que B de filas", "A y B sean cuadradas", "A y B sean triangulares"],
+                correct: 1
+            },
+            {
+                question: "La transpuesta de una matriz 3×2 es una matriz:",
+                options: ["3×2", "2×3", "3×3", "2×2"],
+                correct: 1
+            },
+            {
+                question: "En la ecuación x² - 6x + 9 = 0, el discriminante es:",
+                options: ["36", "0", "9", "-9"],
+                correct: 1
+            },
+            {
+                question: "¿Cuál es el resultado de 3 × (4 + 5)?",
+                options: ["12", "15", "27", "19"],
+                correct: 2
+            },
+            {
+                question: "Un vector de dimensión 3 tiene:",
+                options: ["3 filas", "3 columnas", "3 componentes", "3 matrices"],
+                correct: 2
+            },
+            {
+                question: "La magnitud del vector v⃗ = [3, 4] es:",
+                options: ["7", "5", "12", "1"],
+                correct: 1
+            },
+            {
+                question: "En inteligencia artificial, los pesos sinápticos se representan mejor como:",
+                options: ["Escalares", "Vectores", "Matrices", "Funciones"],
+                correct: 2
+            },
+            {
+                question: "¿Cuál es la solución de 2x - 8 = 0?",
+                options: ["x = 4", "x = -4", "x = 8", "x = 2"],
+                correct: 0
+            },
+            {
+                question: "Si k = 2 y v⃗ = [1, 3, 2], entonces k × v⃗ =",
+                options: ["[2, 6, 4]", "[3, 5, 4]", "[1, 6, 2]", "[2, 3, 2]"],
+                correct: 0
+            },
+            {
+                question: "La propiedad asociativa para la multiplicación es:",
+                options: ["a × b = b × a", "(a × b) × c = a × (b × c)", "a × (b + c) = a × b + a × c", "a × 1 = a"],
+                correct: 1
+            },
+            {
+                question: "¿Cuántas soluciones tiene la ecuación x² + 4x + 4 = 0?",
+                options: ["0 soluciones", "1 solución", "2 soluciones", "Infinitas soluciones"],
+                correct: 1
+            },
+            {
+                question: "En redes neuronales, la operación más común entre un vector de entrada y los pesos es:",
+                options: ["Suma vectorial", "Producto escalar", "Producto cruz", "Resta vectorial"],
+                correct: 1
+            },
+            {
+                question: "Para sumar dos matrices, estas deben tener:",
+                options: ["El mismo número de filas", "El mismo número de columnas", "El mismo tamaño (filas y columnas)", "Ser matrices cuadradas"],
+                correct: 2
+            },
+            {
+                question: "¿Qué representa un vector en programación?",
+                options: ["Un número simple", "Una lista de números", "Una función", "Una cadena de texto"],
+                correct: 1
+            },
+            {
+                question: "La ecuación 0x + 5 = 0 tiene:",
+                options: ["Una solución", "Infinitas soluciones", "No tiene solución", "Dos soluciones"],
+                correct: 2
+            },
+            {
+                question: "En Python, ¿cómo representamos una matriz 2×2?",
+                options: ["[1, 2, 3, 4]", "[[1, 2], [3, 4]]", "{1, 2, 3, 4}", "(1, 2, 3, 4)"],
+                correct: 1
+            },
+            {
+                question: "El discriminante de x² + 2x + 1 = 0 es:",
+                options: ["4", "0", "1", "-3"],
+                correct: 1
+            },
+            {
+                question: "¿Cuál es la aplicación principal de vectores en IA?",
+                options: ["Hacer gráficos", "Representar características de datos", "Crear páginas web", "Enviar correos"],
+                correct: 1
+            }
+        ];
+
+        let userAnswers = new Array(examQuestions.length).fill(-1);
+
+        function generateExam() {
+            const container = document.getElementById('exam-questions');
+            container.innerHTML = '';
+            
+            examQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question bg-gray-50 dark:bg-gray-700 p-4 rounded-lg';
+                
+                let questionHtml = `
+                    <h4 class="font-semibold mb-3">${index + 1}. ${q.question}</h4>
+                    <div class="space-y-2">
+                `;
+                
+                q.options.forEach((option, optIndex) => {
+                    questionHtml += `
+                        <label class="flex items-center space-x-2 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 p-2 rounded">
+                            <input type="radio" name="question${index}" value="${optIndex}" onchange="saveAnswer(${index}, ${optIndex})" class="text-primary">
+                            <span class="text-base">${option}</span>
+                        </label>
+                    `;
+                });
+                
+                questionHtml += '</div>';
+                questionDiv.innerHTML = questionHtml;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function saveAnswer(questionIndex, answerIndex) {
+            userAnswers[questionIndex] = answerIndex;
+        }
+
+        function submitExam() {
+            const unanswered = userAnswers.filter(answer => answer === -1).length;
+            if (unanswered > 0) {
+                showCustomAlert(`Por favor responde todas las preguntas. Te faltan ${unanswered} preguntas.`);
+                return;
+            }
+            
+            let score = 0;
+            const results = [];
+            
+            examQuestions.forEach((q, index) => {
+                const isCorrect = userAnswers[index] === q.correct;
+                if (isCorrect) score++;
+                
+                results.push({
+                    question: q.question,
+                    userAnswer: q.options[userAnswers[index]],
+                    correctAnswer: q.options[q.correct],
+                    isCorrect: isCorrect
+                });
+            });
+            
+            displayResults(score, results);
+        }
+
+        function displayResults(score, results) {
+            const percentage = (score / examQuestions.length * 100).toFixed(1);
+            let grade = '';
+            
+            if (percentage >= 90) grade = 'Excelente! 🏆';
+            else if (percentage >= 80) grade = 'Muy Bien! 🥈';
+            else if (percentage >= 70) grade = 'Bien 🥉';
+            else if (percentage >= 60) grade = 'Aprobado ✅';
+            else grade = 'Necesitas estudiar más 📚';
+            
+            document.getElementById('score-display').innerHTML = `
+                <div class="text-center">
+                    <div class="text-4xl mb-2">${score}/${examQuestions.length}</div>
+                    <div class="text-xl">${percentage}% - ${grade}</div>
+                </div>
+            `;
+            
+            let reviewHtml = '<h4 class="font-semibold mb-4">Revisión de Respuestas:</h4>';
+            results.forEach((result, index) => {
+                const bgColor = result.isCorrect ? 'bg-green-100 dark:bg-green-800' : 'bg-red-100 dark:bg-red-800';
+                const icon = result.isCorrect ? '✅' : '❌';
+                
+                reviewHtml += `
+                    <div class="${bgColor} p-3 rounded mb-3">
+                        <div class="font-semibold">${icon} Pregunta ${index + 1}</div>
+                        <div class="text-sm mt-1">
+                            <div><strong>Tu respuesta:</strong> ${result.userAnswer}</div>
+                            ${!result.isCorrect ? `<div><strong>Respuesta correcta:</strong> ${result.correctAnswer}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('answers-review').innerHTML = reviewHtml;
+            document.getElementById('exam-results').classList.remove('hidden');
+            document.getElementById('submit-btn').style.display = 'none';
+            
+            document.getElementById('exam-results').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showCustomAlert(message) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg max-w-sm w-full mx-4">
+                    <p class="text-gray-700 dark:text-gray-300 mb-4">${message}</p>
+                    <div class="flex justify-end">
+                        <button class="px-4 py-2 bg-primary text-white hover:bg-primary-dark rounded" onclick="this.closest('.fixed').remove()">
+                            Entendido
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.add('text-gray-700', 'dark:text-gray-300', 'hover:bg-gray-200', 'dark:hover:bg-gray-700');
+        });
+    </script>
+</body>
+</html>
